@@ -153,7 +153,16 @@ bool ParticipantProxyData::readFromUcdrBuffer(ucdrBuffer &buffer,
     case ParameterId::PID_SENTINEL: {
       return true;
     }
-    default: { return false; }
+    default: {
+      // RTPS 2.3 9.6.2.2.1: skip parameters we do not know (e.g. Fast DDS 2.14
+      // sends vendor PID 0x8007 since ROS 2 Jazzy) unless flagged must-understand.
+      if (static_cast<uint16_t>(pid) & 0x4000) {
+        return false;
+      }
+      buffer.iterator += length;
+      buffer.last_data_size = 1;
+      break;
+    }
     }
     // Parameter lists are 4-byte aligned
     uint32_t alignment = ucdr_buffer_alignment(&buffer, 4);

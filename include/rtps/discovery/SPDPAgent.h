@@ -63,7 +63,7 @@ private:
   BuiltInEndpoints m_buildInEndpoints;
   bool m_running = false;
   std::array<uint8_t, 400> m_outputBuffer{}; // TODO check required size
-  std::array<uint8_t, 400> m_inputBuffer{};
+  std::array<uint8_t, 1024> m_inputBuffer{}; // Jazzy (Fast DDS 2.14) SPDP is ~600 B
   ParticipantProxyData m_proxyDataBuffer{};
   ucdrBuffer m_microbuffer{};
   uint8_t m_cycleHB = 0;
